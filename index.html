@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="registration screen" id="registration">
+        <h1>Registration</h1>
+        <label for="player-name-input">Задайте имя игрока</label>
+        <input type="text" placeholder="Name" id="player-name-input">
+        <button id="registration-submit">Start</button>
+    </div>
+    <div class="main screen hidden" id="main">
+        <h2 id="player-greeting"></h2>
+        <button id="start-battle-main-btn" class="btn start-battle-btn">Start Battle</button>
+        <button id="settings-main-btn" class="btn settings-btn">Настройки</button>
+        <button id="character-main-btn" class="btn character-btn">На страницу персонажа</button>
+    </div>
+    <div class="character screen hidden" id="character">
+        <h2>Персонаж</h2>
+        <img src="1" id="character-avatar" alt="character-avatar">
+        <h3 id="character-name">Имя персонажа</h3>
+        <button id="change-avatar-btn" class="btn change-avatar-btn">Сменить аватар</button>
+        <p id="character-stats">побед/поражений</p>
+        <button id="settings-character-btn" class="btn settings-btn">Настройки</button>
+        <button id="character-back-btn" class="btn back-to-main-btn">Назад на главную</button>
+        <button id="start-battle-character-btn" class="btn start-battle-btn">Start Battle</button>
+    </div>
+    <div class="settings screen hidden" id="settings">
+        <h2>Настройки</h2>
+        <label for="settings-name-input">Введите новое имя игрока</label>
+        <input type="text" id="settings-name-input">
+        <button id="settings-save-btn">Сохранить</button>
+        <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
+        <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
+    </div>
+    <div class="battle screen hidden" id="battle">
+        <h2>Battle</h2>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
