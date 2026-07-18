@@ -21,10 +21,11 @@
     </div>
     <div class="character screen hidden" id="character">
         <h2>Персонаж</h2>
-        <img src="1" id="character-avatar" alt="character-avatar">
+        <img src="image/star-wars-8.png" id="character-avatar" alt="character-avatar" width="300" height="300">
         <h3 id="character-name">Имя персонажа</h3>
         <button id="change-avatar-btn" class="btn change-avatar-btn">Сменить аватар</button>
-        <p id="character-stats">побед/поражений</p>
+        <div id="character-images" class="character-images"></div>
+        <p id="character-stats">Побед - <span id="wins">0</span> / Поражений - <span id="losses">0</span></p>
         <button id="settings-character-btn" class="btn settings-btn">Настройки</button>
         <button id="character-back-btn" class="btn back-to-main-btn">Назад на главную</button>
         <button id="start-battle-character-btn" class="btn start-battle-btn">Start Battle</button>
@@ -36,9 +37,70 @@
         <button id="settings-save-btn">Сохранить</button>
         <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
         <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
+        <!-- <button id="change-opponent-btn">Выбрать оппонента</button> -->
+        <!-- <div id="opponent-images" class="character-images"></div> -->
     </div>
     <div class="battle screen hidden" id="battle">
         <h2>Battle</h2>
+        <h3 id="battle-player-name">Имя персонажа</h3>
+        <img src="image/star-wars-8.png" id="battle-character-avatar" alt="character-avatar" width="300" height="300">
+        <fieldset>
+            <legend>Выберите одну зону атаки</legend>
+            <div>
+                <input type="radio" id="attack-head" class="attack-zone" name="attack-zone" value="Head" />
+                <label for="attack-head">Head</label>
+            </div>
+            <div>
+                <input type="radio" id="attack-neck" class="attack-zone" name="attack-zone" value="Neck" />
+                <label for="attack-neck">Neck</label>
+            </div>
+            <div>
+                <input type="radio" id="attack-body" class="attack-zone" name="attack-zone" value="Body" />
+                <label for="attack-body">Body</label>
+            </div>
+            <div>
+                <input type="radio" id="attack-belly" class="attack-zone" name="attack-zone" value="Belly" />
+                <label for="attack-belly">Belly</label>
+            </div>
+            <div>
+                <input type="radio" id="attack-legs" class="attack-zone" name="attack-zone" value="Legs" />
+                <label for="attack-legs">Legs</label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Выьерите две зоны защиты</legend>
+            <div>
+                <input type="checkbox" id="defense-head" class="defense-zone" name="defense-zone" value="Head" />
+                <label for="defense-head">Head</label>
+            </div>
+            <div>
+                <input type="checkbox" id="defense-neck" class="defense-zone" name="defense-zone" value="Neck" />
+                <label for="defense-neck">Neck</label>
+            </div>
+            <div>
+                <input type="checkbox" id="defense-body" class="defense-zone" name="defense-zone" value="Body" />
+                <label for="defense-body">Body</label>
+            </div>
+            <div>
+                <input type="checkbox" id="defense-belly" class="defense-zone" name="defense-zone" value="Belly" />
+                <label for="defense-belly">Belly</label>
+            </div>
+            <div>
+                <input type="checkbox" id="defense-legs" class="defense-zone" name="defense-zone" value="Legs" />
+                <label for="defense-legs">Legs</label>
+            </div>
+        </fieldset>
+        <button id="attack-btn">Attack!</button>
+        <p id="player-score"><span id="player-health-score">100</span> / 100</p>
+        <div class="health-bar-container">
+            <div id="player-health-bar" class="health-bar-fill"></div>
+        </div>
+        <h3 id="battle-opponent-name">Имя оппонента</h3>
+        <img src="image/3.jpg" id="opponent-avatar" alt="opponent-avatar" width="300" height="300">
+        <p id="opponent-score"><span id="opponent-health-score">100</span> / 100</p>
+        <div class="health-bar-container">
+            <div id="opponent-health-bar" class="health-bar-fill"></div>
+        </div>
     </div>
 
     <script src="app.js"></script>
