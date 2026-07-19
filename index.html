@@ -37,8 +37,6 @@
         <button id="settings-save-btn">Сохранить</button>
         <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
         <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
-        <!-- <button id="change-opponent-btn">Выбрать оппонента</button> -->
-        <!-- <div id="opponent-images" class="character-images"></div> -->
     </div>
     <div class="battle screen hidden" id="battle">
         <h2>Battle</h2>
@@ -68,7 +66,7 @@
             </div>
         </fieldset>
         <fieldset>
-            <legend>Выьерите две зоны защиты</legend>
+            <legend>Выберите две зоны защиты</legend>
             <div>
                 <input type="checkbox" id="defense-head" class="defense-zone" name="defense-zone" value="Head" />
                 <label for="defense-head">Head</label>
@@ -100,6 +98,15 @@
         <p id="opponent-score"><span id="opponent-health-score">100</span> / 100</p>
         <div class="health-bar-container">
             <div id="opponent-health-bar" class="health-bar-fill"></div>
+        </div>
+        <div id="battle-log"></div>
+        <button id="battle-back-btn" class="btn back-to-main-btn hidden">Назад на главную</button>
+    </div>
+
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <p id="result-modal-text"></p>
+            <button id="result-modal-close-btn">Закрыть</button>
         </div>
     </div>
 

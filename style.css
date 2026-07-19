@@ -1,6 +1,4 @@
-.hidden {
-    display: none;
-}
+
 
 .health-bar-container {
     width: 300px;
@@ -13,4 +11,51 @@
     width: 100%;
     height: 100%;
     background-color: green;
+}
+
+.log-player-name {
+    color: rgb(14, 190, 1);
+    font-weight: bold;
+}
+
+.log-opponent-name {
+    color: rgb(255, 0, 0);
+    font-weight: bold;
+}
+
+.log-zone {
+    color: rgb(2, 23, 249);
+    font-weight: bold;}
+
+.log-damage {
+    color: rgb(255, 0, 200);
+    font-weight: bold;
+}
+
+.log-critical {
+    color: rgb(255, 149, 0);
+    font-weight: bold;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
 }
