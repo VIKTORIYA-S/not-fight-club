@@ -39,11 +39,14 @@ hr {
 }
 
 #character-avatar,
-#battle-character-avatar {
+#battle-character-avatar,
+#opponent-avatar {
     width: 300px;
     height: 300px;
     border-radius: 25%;
     cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 32px;
 }
 
 .character-images {
@@ -89,11 +92,19 @@ hr {
     cursor: pointer;
 }
 
+.player-score {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+
 .health-bar-container {
     width: 300px;
     height: 20px;
-    border: 1px solid #000;
+    border: 1px solid #a2a2a2;
     margin: 10px 0;
+    border-radius: 10px;
 }
 
 #player-health-bar,
@@ -104,7 +115,8 @@ hr {
 .health-bar-fill {
     width: 100%;
     height: 100%;
-    background-color: rgb(232, 214, 25);
+    background-color: rgb(187, 25, 232);
+    border-radius: 10px;
 }
 
 .log-player-name {
@@ -240,8 +252,47 @@ p {
     margin: 0;
 }
 
+p#player-score,
+p#opponent-score {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
 
+label {
+    font-size: 22px;
+    font-weight: bold;
+}
 
+#settings-name-input,
+.registration-input {
+    border: none;
+    border-radius: 25px;
+    margin: 0 10px 20px;
+    background: linear-gradient(to bottom, #7b3fb5, #4a1e6e);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    height: 45px;
+    outline: none;
+    padding-left: 20px;
+    color: #f0f0f0;
+}
+
+#settings-name-input:hover,
+#player-name-input:hover {
+    background: linear-gradient(to bottom, #8f4dd1, #5c2a8a);
+}
+
+#settings-name-input:active,
+#player-name-input:active {
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+    transform: translateY(2px);
+}
+
+#settings-name-input::placeholder,
+#player-name-input::placeholder {
+    color: #a3a3a3;
+    font-size: 20px;
+    font-weight: light;
+}
 
 
 

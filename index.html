@@ -15,8 +15,8 @@
             <h1>Регистрация</h1>
             <hr>
             <label for="player-name-input">Задайте имя игрока</label>
-            <input type="text" placeholder="Name" id="player-name-input">
-            <button id="registration-submit">Start</button>
+            <input type="text" class="registration-input" placeholder="Name" id="player-name-input">
+            <button class="btn" id="registration-submit">Start</button>
         </div>
         <div class="main screen hidden" id="main">
             <h2>Главное меню</h2>
@@ -44,11 +44,11 @@
             <h2>Настройки</h2>
             <hr>
             <label for="settings-name-input">Введите новое имя игрока</label>
-            <input type="text" id="settings-name-input">
-            <button id="settings-save-btn">Сохранить</button> <br>
+            <input type="text" class="settings-input" id="settings-name-input" placeholder="Name">
+            <button id="settings-save-btn" class="btn">Сохранить</button> <br>
             <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
             <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
-            <button id="start-battle-main-btn" class="btn start-battle-btn">Start Battle</button>
+            <button id="start-battle-settings-btn" class="btn start-battle-btn">Start Battle</button>
         </div>
         <div class="battle screen hidden" id="battle">
             <h2>Battle</h2>
@@ -131,6 +131,7 @@
             <div class="modal-content">
                 <p class="modal-text" id="result-modal-text"></p>
                 <button class="btn" id="result-modal-close-btn">Закрыть</button>
+                <button id="start-battle-modal-btn" class="btn start-battle-btn">Start new Battle</button>
             </div>
         </div>
     </div>

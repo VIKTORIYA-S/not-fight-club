@@ -32,10 +32,13 @@ const battleBackBtn = document.getElementById("battle-back-btn");
 const resultModal = document.getElementById("result-modal");
 const resultModalText = document.getElementById("result-modal-text");
 const resultModalCloseBtn = document.getElementById("result-modal-close-btn");
+const audioGameOver = new Audio("audio/game-over.mp3");
+const audioWin = new Audio("audio/win.mp3");
+const audioBattle = new Audio("audio/battle.mp3");
 
 
 const characterAvatars = [
-  "image/star-wars-1.png",
+  "image/star-wars-1.webp",
   "image/star-wars-2.png",
   "image/star-wars-5.png",
   "image/star-wars-6.png",
@@ -46,20 +49,20 @@ const characterAvatars = [
 
 const opponents = [
   {
-    name: "1",
-    img: "image/3.jpg",
+    name: "Kentarius",
+    img: "image/Kentarius.jpg",
     attack: ["Head", "Body", "Legs"],
     defense: ["Neck", "Belly"],
   },
   {
-    name: "2",
-    img: "image/6.webp",
+    name: "Stormtrooper",
+    img: "image/Stormtrooper.webp",
     attack: ["Neck", "Body", "Belly"],
     defense: ["Head", "Legs"],
   },
   {
-    name: "3",
-    img: "image/star_wars_4.jpg",
+    name: "Hammer",
+    img: "image/Hammer.jpg",
     attack: ["Neck", "Body", "Legs"],
     defense: ["Head", "Belly"],
   },
@@ -158,6 +161,7 @@ function getRandomOpponent() {
 
 startBattleBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
+    resultModal.classList.add("hidden");
     battleBackBtn.classList.add("hidden");
     attackBtn.disabled = false;
     attackZone.forEach((zone) => {
@@ -229,8 +233,11 @@ attackBtn.addEventListener("click", () => {
   const defenseZones = Array.from(defenseZone);
   if (!attackZone || defenseZones.length !== 2) {
     showResultModal("Выберите одну зону атаки и две зоны защиты");
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
     return;
   }
+  audioBattle.play();
   const defenseValues = defenseZones.map((zone) => {
     return zone.value;
   });
@@ -238,7 +245,6 @@ attackBtn.addEventListener("click", () => {
   const opponentDefenseZones = getOpponentDefenseZones();
 
   const criticalHit = isCriticalHit();
-  console.log(criticalHit);
 
   if (!opponentDefenseZones.includes(attackZone.value) || criticalHit) {
     let damage = getRandomDamage();
@@ -271,11 +277,13 @@ attackBtn.addEventListener("click", () => {
     wins.textContent = localStorage.getItem("wins");
     localStorage.setItem("battleInProgress", "false");
     showResultModal("Победа!");
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
+    audioWin.play();
     battleBackBtn.classList.remove("hidden");
   }
 
   const opponentCriticalHit = isCriticalHit();
-  console.log(opponentCriticalHit);
 
   if (!defenseValues.includes(opponentAttackZone) || opponentCriticalHit) {
     let damage = getRandomDamage();
@@ -309,15 +317,16 @@ attackBtn.addEventListener("click", () => {
     localStorage.setItem("battleInProgress", "false");
     console.log("Меняем battleInProgress на false");
     showResultModal("К сожалению, вы проиграли");
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
+    audioGameOver.play();
     battleBackBtn.classList.remove("hidden");
   }
 
   playerHP.style.width = currentPlayerHP + "%";
   opponentHP.style.width = currentOpponentHP + "%";
   playerHealthScore.textContent = currentPlayerHP;
-  console.log(currentPlayerHP);
   opponentHealthScore.textContent = currentOpponentHP;
-  console.log(currentOpponentHP);
 
   localStorage.setItem("battlePlayerHP", currentPlayerHP);
   localStorage.setItem("battleOpponentHP", currentOpponentHP);
