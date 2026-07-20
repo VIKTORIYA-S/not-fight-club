@@ -148,7 +148,6 @@ backToMainBtn.forEach((btn) => {
 });
 
 resultModalCloseBtn.addEventListener("click", () => {
-  console.log("close");
   resultModal.classList.add("hidden");
 });
 
@@ -207,8 +206,7 @@ function saveNameAndGoToMain(name) {
 changeAvatarBtn.addEventListener("click", () => {
   characterImages.innerHTML = "";
   characterAvatars.forEach((avatar) => {
-    characterImages.innerHTML += `<img src="${avatar}" class="character-avatar-img" alt="character-avatar-img" width="200" height="200">
-    <button class="change-new-avatar-btn"><</button>`;
+    characterImages.innerHTML += `<img src="${avatar}" class="character-avatar-img" alt="character-avatar-img" width="200" height="200">`;
   });
   const characterAvatarImg = document.querySelectorAll(".character-avatar-img");
   characterAvatarImg.forEach((avatar) => {
@@ -216,6 +214,7 @@ changeAvatarBtn.addEventListener("click", () => {
       localStorage.setItem("avatarSrc", avatar.src);
       characterAvatar.src = avatar.src;
       battleCharacterAvatar.src = avatar.src;
+      characterImages.innerHTML = "";
     });
   });
 });
@@ -230,6 +229,7 @@ attackBtn.addEventListener("click", () => {
   const defenseZones = Array.from(defenseZone);
   if (!attackZone || defenseZones.length !== 2) {
     showResultModal("Выберите одну зону атаки и две зоны защиты");
+    return;
   }
   const defenseValues = defenseZones.map((zone) => {
     return zone.value;
@@ -270,8 +270,8 @@ attackBtn.addEventListener("click", () => {
     localStorage.setItem("wins", newWins);
     wins.textContent = localStorage.getItem("wins");
     localStorage.setItem("battleInProgress", "false");
-    battleBackBtn.classList.remove("hidden");
     showResultModal("Победа!");
+    battleBackBtn.classList.remove("hidden");
   }
 
   const opponentCriticalHit = isCriticalHit();
@@ -308,8 +308,8 @@ attackBtn.addEventListener("click", () => {
     losses.textContent = localStorage.getItem("losses");
     localStorage.setItem("battleInProgress", "false");
     console.log("Меняем battleInProgress на false");
-    battleBackBtn.classList.remove("hidden");
     showResultModal("К сожалению, вы проиграли");
+    battleBackBtn.classList.remove("hidden");
   }
 
   playerHP.style.width = currentPlayerHP + "%";

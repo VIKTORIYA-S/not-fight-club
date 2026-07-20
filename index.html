@@ -3,110 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Document</title>
 </head>
 <body>
-    <div class="registration screen" id="registration">
-        <h1>Registration</h1>
-        <label for="player-name-input">Задайте имя игрока</label>
-        <input type="text" placeholder="Name" id="player-name-input">
-        <button id="registration-submit">Start</button>
-    </div>
-    <div class="main screen hidden" id="main">
-        <h2 id="player-greeting"></h2>
-        <button id="start-battle-main-btn" class="btn start-battle-btn">Start Battle</button>
-        <button id="settings-main-btn" class="btn settings-btn">Настройки</button>
-        <button id="character-main-btn" class="btn character-btn">На страницу персонажа</button>
-    </div>
-    <div class="character screen hidden" id="character">
-        <h2>Персонаж</h2>
-        <img src="image/star-wars-8.png" id="character-avatar" alt="character-avatar" width="300" height="300">
-        <h3 id="character-name">Имя персонажа</h3>
-        <button id="change-avatar-btn" class="btn change-avatar-btn">Сменить аватар</button>
-        <div id="character-images" class="character-images"></div>
-        <p id="character-stats">Побед - <span id="wins">0</span> / Поражений - <span id="losses">0</span></p>
-        <button id="settings-character-btn" class="btn settings-btn">Настройки</button>
-        <button id="character-back-btn" class="btn back-to-main-btn">Назад на главную</button>
-        <button id="start-battle-character-btn" class="btn start-battle-btn">Start Battle</button>
-    </div>
-    <div class="settings screen hidden" id="settings">
-        <h2>Настройки</h2>
-        <label for="settings-name-input">Введите новое имя игрока</label>
-        <input type="text" id="settings-name-input">
-        <button id="settings-save-btn">Сохранить</button>
-        <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
-        <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
-    </div>
-    <div class="battle screen hidden" id="battle">
-        <h2>Battle</h2>
-        <h3 id="battle-player-name">Имя персонажа</h3>
-        <img src="image/star-wars-8.png" id="battle-character-avatar" alt="character-avatar" width="300" height="300">
-        <fieldset>
-            <legend>Выберите одну зону атаки</legend>
-            <div>
-                <input type="radio" id="attack-head" class="attack-zone" name="attack-zone" value="Head" />
-                <label for="attack-head">Head</label>
-            </div>
-            <div>
-                <input type="radio" id="attack-neck" class="attack-zone" name="attack-zone" value="Neck" />
-                <label for="attack-neck">Neck</label>
-            </div>
-            <div>
-                <input type="radio" id="attack-body" class="attack-zone" name="attack-zone" value="Body" />
-                <label for="attack-body">Body</label>
-            </div>
-            <div>
-                <input type="radio" id="attack-belly" class="attack-zone" name="attack-zone" value="Belly" />
-                <label for="attack-belly">Belly</label>
-            </div>
-            <div>
-                <input type="radio" id="attack-legs" class="attack-zone" name="attack-zone" value="Legs" />
-                <label for="attack-legs">Legs</label>
-            </div>
-        </fieldset>
-        <fieldset>
-            <legend>Выберите две зоны защиты</legend>
-            <div>
-                <input type="checkbox" id="defense-head" class="defense-zone" name="defense-zone" value="Head" />
-                <label for="defense-head">Head</label>
-            </div>
-            <div>
-                <input type="checkbox" id="defense-neck" class="defense-zone" name="defense-zone" value="Neck" />
-                <label for="defense-neck">Neck</label>
-            </div>
-            <div>
-                <input type="checkbox" id="defense-body" class="defense-zone" name="defense-zone" value="Body" />
-                <label for="defense-body">Body</label>
-            </div>
-            <div>
-                <input type="checkbox" id="defense-belly" class="defense-zone" name="defense-zone" value="Belly" />
-                <label for="defense-belly">Belly</label>
-            </div>
-            <div>
-                <input type="checkbox" id="defense-legs" class="defense-zone" name="defense-zone" value="Legs" />
-                <label for="defense-legs">Legs</label>
-            </div>
-        </fieldset>
-        <button id="attack-btn">Attack!</button>
-        <p id="player-score"><span id="player-health-score">100</span> / 100</p>
-        <div class="health-bar-container">
-            <div id="player-health-bar" class="health-bar-fill"></div>
+    <div class="container" id="container">
+        <div class="registration screen" id="registration">
+            <h1>Регистрация</h1>
+            <hr>
+            <label for="player-name-input">Задайте имя игрока</label>
+            <input type="text" placeholder="Name" id="player-name-input">
+            <button id="registration-submit">Start</button>
         </div>
-        <h3 id="battle-opponent-name">Имя оппонента</h3>
-        <img src="image/3.jpg" id="opponent-avatar" alt="opponent-avatar" width="300" height="300">
-        <p id="opponent-score"><span id="opponent-health-score">100</span> / 100</p>
-        <div class="health-bar-container">
-            <div id="opponent-health-bar" class="health-bar-fill"></div>
+        <div class="main screen hidden" id="main">
+            <h2>Главное меню</h2>
+            <hr>
+            <h2 id="player-greeting"></h2>
+            <button id="settings-main-btn" class="btn settings-btn">Настройки</button>
+            <button id="character-main-btn" class="btn character-btn">На страницу персонажа</button>
+            <button id="start-battle-main-btn" class="btn start-battle-btn">Start Battle</button>
         </div>
-        <div id="battle-log"></div>
-        <button id="battle-back-btn" class="btn back-to-main-btn hidden">Назад на главную</button>
-    </div>
+        <div class="character screen hidden" id="character">
+            <h2>Персонаж</h2>
+            <hr>
+            <p id="character-stats">Побед - <span id="wins">0</span> / Поражений - <span id="losses">0</span></p>
+            <div id="character-avatar-container">
+                <img src="image/star-wars-8.png" id="character-avatar" alt="character-avatar" width="300" height="300">
+                <h3 id="character-name">Имя персонажа</h3>
+            </div>
+            <button id="change-avatar-btn" class="btn change-avatar-btn">Сменить аватар</button>
+            <div id="character-images" class="character-images"></div>
+            <button id="settings-character-btn" class="btn settings-btn">Настройки</button>
+            <button id="character-back-btn" class="btn back-to-main-btn">Назад на главную</button>
+            <button id="start-battle-character-btn" class="btn start-battle-btn">Start Battle</button>
+        </div>
+        <div class="settings screen hidden" id="settings">
+            <h2>Настройки</h2>
+            <hr>
+            <label for="settings-name-input">Введите новое имя игрока</label>
+            <input type="text" id="settings-name-input">
+            <button id="settings-save-btn">Сохранить</button> <br>
+            <button id="settings-back-btn" class="btn back-to-main-btn">Назад на главную</button>
+            <button id="character-settings-btn" class="btn character-btn">На страницу персонажа</button>
+            <button id="start-battle-main-btn" class="btn start-battle-btn">Start Battle</button>
+        </div>
+        <div class="battle screen hidden" id="battle">
+            <h2>Battle</h2>
+            <hr>
+            <div class="battle__page-container">
+                <div class="battle__player-container">
+                <h3 id="battle-player-name">Имя персонажа</h3>
+                <img src="image/star-wars-8.png" id="battle-character-avatar" alt="character-avatar" width="300" height="300">
+                <p id="player-score"><span id="player-health-score">100</span> / 100</p>
+                <div class="health-bar-container">
+                    <div id="player-health-bar" class="health-bar-fill"></div>
+                </div>
+                </div>
+                <div class="battle__fieldset-container">
+                    <div id="battle__fieldset-wrapper">
+                        <fieldset>
+                            <legend class="legend__left">Выберите одну <br> зону атаки</legend>
+                            <div class="attack-zone-container">
+                                <label for="attack-head">Head</label>
+                                <input type="radio" id="attack-head" class="attack-zone" name="attack-zone" value="Head" />
+                            </div>
+                            <div class="attack-zone-container">
+                                <label for="attack-neck">Neck</label>
+                                <input type="radio" id="attack-neck" class="attack-zone" name="attack-zone" value="Neck" />
+                            </div>
+                            <div class="attack-zone-container">
+                                <label for="attack-body">Body</label>
+                                <input type="radio" id="attack-body" class="attack-zone" name="attack-zone" value="Body" />
+                            </div>
+                            <div class="attack-zone-container">
+                                <label for="attack-belly">Belly</label>
+                                <input type="radio" id="attack-belly" class="attack-zone" name="attack-zone" value="Belly" />
+                            </div>
+                            <div class="attack-zone-container">
+                                <label for="attack-legs">Legs</label>
+                                <input type="radio" id="attack-legs" class="attack-zone" name="attack-zone" value="Legs" />
+                            </div>
+                        </fieldset>
+                        <hr class="hr">
+                        <fieldset>
+                            <legend class="legend__right">Выберите две <br> зоны защиты</legend>
+                            <div class="defense-zone-container">
+                                <input type="checkbox" id="defense-head" class="defense-zone" name="defense-zone" value="Head" />
+                                <label for="defense-head">Head</label>
+                            </div>
+                            <div class="defense-zone-container">
+                                <input type="checkbox" id="defense-neck" class="defense-zone" name="defense-zone" value="Neck" />
+                                <label for="defense-neck">Neck</label>
+                            </div>
+                            <div class="defense-zone-container">
+                                <input type="checkbox" id="defense-body" class="defense-zone" name="defense-zone" value="Body" />
+                                <label for="defense-body">Body</label>
+                            </div>
+                            <div class="defense-zone-container">
+                                <input type="checkbox" id="defense-belly" class="defense-zone" name="defense-zone" value="Belly" />
+                                <label for="defense-belly">Belly</label>
+                            </div>
+                            <div class="defense-zone-container">
+                                <input type="checkbox" id="defense-legs" class="defense-zone" name="defense-zone" value="Legs" />
+                                <label for="defense-legs">Legs</label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <button class="btn attack-btn" id="attack-btn">Attack!</button>
+                    <button id="battle-back-btn" class="btn back-to-main-btn hidden">Назад на главную</button>
+                </div>
+                <div class="battle__opponent-container">
+                    <h3 id="battle-opponent-name">Имя оппонента</h3>
+                    <img src="image/3.jpg" id="opponent-avatar" alt="opponent-avatar" width="300" height="300">
+                    <p id="opponent-score"><span id="opponent-health-score">100</span> / 100</p>
+                    <div class="health-bar-container">
+                        <div id="opponent-health-bar" class="health-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="battle-log"></div>
+        </div>
 
-    <div id="result-modal" class="modal hidden">
-        <div class="modal-content">
-            <p id="result-modal-text"></p>
-            <button id="result-modal-close-btn">Закрыть</button>
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <p class="modal-text" id="result-modal-text"></p>
+                <button class="btn" id="result-modal-close-btn">Закрыть</button>
+            </div>
         </div>
     </div>
 
