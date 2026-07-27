@@ -315,7 +315,6 @@ attackBtn.addEventListener("click", () => {
     localStorage.setItem("losses", newLosses);
     losses.textContent = localStorage.getItem("losses");
     localStorage.setItem("battleInProgress", "false");
-    console.log("Меняем battleInProgress на false");
     showResultModal("К сожалению, вы проиграли");
     audioBattle.pause();
     audioBattle.currentTime = 0;
