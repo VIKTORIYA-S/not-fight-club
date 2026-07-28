@@ -262,10 +262,12 @@ fieldset {
 
 .attack-zone-container {
     text-align: right;
+    cursor: pointer;
 }
 
 .defense-zone-container {
     text-align: left;
+    cursor: pointer;
 }
 
 .legend__left {

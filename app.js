@@ -175,6 +175,8 @@ startBattleBtn.forEach((btn) => {
     localStorage.setItem("battleInProgress", "true");
     currentPlayerHP = 100;
     currentOpponentHP = 100;
+    localStorage.setItem("battlePlayerHP", currentPlayerHP);
+    localStorage.setItem("battleOpponentHP", currentOpponentHP);
     playerHP.style.width = currentPlayerHP + "%";
     opponentHP.style.width = currentOpponentHP + "%";
     playerHealthScore.textContent = currentPlayerHP;
@@ -224,14 +226,14 @@ changeAvatarBtn.addEventListener("click", () => {
 });
 
 attackBtn.addEventListener("click", () => {
-  const attackZone = document.querySelector(
+  const selectedAttackZone = document.querySelector(
     'input[name="attack-zone"]:checked',
   );
   const defenseZone = document.querySelectorAll(
     'input[name="defense-zone"]:checked',
   );
   const defenseZones = Array.from(defenseZone);
-  if (!attackZone || defenseZones.length !== 2) {
+  if (!selectedAttackZone || defenseZones.length !== 2) {
     showResultModal("Выберите одну зону атаки и две зоны защиты");
     audioBattle.pause();
     audioBattle.currentTime = 0;
@@ -246,7 +248,7 @@ attackBtn.addEventListener("click", () => {
 
   const criticalHit = isCriticalHit();
 
-  if (!opponentDefenseZones.includes(attackZone.value) || criticalHit) {
+  if (!opponentDefenseZones.includes(selectedAttackZone.value) || criticalHit) {
     let damage = getRandomDamage();
     if (criticalHit) {
       damage *= 1.5;
@@ -332,6 +334,21 @@ attackBtn.addEventListener("click", () => {
 
   localStorage.setItem("currentOpponent", JSON.stringify(currentOpponent));
   localStorage.setItem("battleLog", battleLog.innerHTML);
+
+  // ///////////////////////////////////////////////////////////////////
+attackZone.forEach((zone) => {
+  zone.checked = false;
+});
+defenseZone.forEach((zone) => {
+  zone.checked = false;
+});
+
+  setTimeout(() => {
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
+  }, 2500);
+
+  // //////////////////////////////////////////////////////////////////
 });
 
 function getOpponentAttackZone() {
