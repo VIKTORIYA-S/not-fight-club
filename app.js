@@ -16,6 +16,7 @@ const characterAvatarImg = document.querySelectorAll(".character-avatar-img");
 const changeNewAvatarBtn = document.querySelectorAll(".change-new-avatar-btn");
 const wins = document.getElementById("wins");
 const losses = document.getElementById("losses");
+const draws = document.getElementById("draws");
 const battleCharacterAvatar = document.getElementById("battle-character-avatar");
 const opponentAvatar = document.getElementById("opponent-avatar");
 const battlePlayerName = document.getElementById("battle-player-name");
@@ -35,6 +36,10 @@ const resultModalCloseBtn = document.getElementById("result-modal-close-btn");
 const audioGameOver = new Audio("audio/game-over.mp3");
 const audioWin = new Audio("audio/win.mp3");
 const audioBattle = new Audio("audio/battle.mp3");
+const audioDraw = new Audio("audio/draw.mp3");
+const continueBattleModal = document.getElementById("continue-battle-modal");
+const continueBattleYesBtn = document.getElementById("continue-battle-yes-btn");
+const continueBattleNoBtn = document.getElementById("continue-battle-no-btn");
 
 
 const characterAvatars = [
@@ -106,14 +111,27 @@ if (!playerName) {
   if (!localStorage.getItem("losses")) {
     localStorage.setItem("losses", "0");
   }
+
+  if (!localStorage.getItem("draws")) {
+    localStorage.setItem("draws", "0");
+  }
   wins.textContent = localStorage.getItem("wins");
   losses.textContent = localStorage.getItem("losses");
+  draws.textContent = localStorage.getItem("draws");
 
   if (localStorage.getItem("avatarSrc")) {
     characterAvatar.src = localStorage.getItem("avatarSrc");
     battleCharacterAvatar.src = localStorage.getItem("avatarSrc");
   }
+
   if (localStorage.getItem("battleInProgress") === "true") {
+    restoreBattle();
+  } else {
+    showScreen("main");
+  }
+}
+
+function restoreBattle() {
     showScreen("battle");
     currentPlayerHP = Number(localStorage.getItem("battlePlayerHP"));
     currentOpponentHP = Number(localStorage.getItem("battleOpponentHP"));
@@ -126,10 +144,12 @@ if (!playerName) {
     battlePlayerName.textContent = localStorage.getItem("playerName");
     battleOpponentName.textContent = currentOpponent.name;
     opponentAvatar.src = currentOpponent.img;
-  } else {
-    showScreen("main");
-  }
 }
+
+continueBattleYesBtn.addEventListener("click", () => {
+  continueBattleModal.classList.add("hidden");
+  restoreBattle();
+})
 
 // ===== EVENT LISTENERS =====
 settingsBtn.forEach((btn) => {
@@ -159,35 +179,50 @@ function getRandomOpponent() {
   return opponents[randomIndex];
 }
 
+function startNewBattle() {
+  resultModal.classList.add("hidden");
+  battleBackBtn.classList.add("hidden");
+  attackBtn.disabled = false;
+  attackZone.forEach((zone) => {
+    zone.checked = false;
+  });
+  defenseZone.forEach((zone) => {
+    zone.checked = false;
+  });
+  battleLog.innerHTML = "";
+  localStorage.setItem("battleLog", "");
+  localStorage.setItem("battleInProgress", "true");
+  currentPlayerHP = 100;
+  currentOpponentHP = 100;
+  localStorage.setItem("battlePlayerHP", currentPlayerHP);
+  localStorage.setItem("battleOpponentHP", currentOpponentHP);
+  playerHP.style.width = currentPlayerHP + "%";
+  opponentHP.style.width = currentOpponentHP + "%";
+  playerHealthScore.textContent = currentPlayerHP;
+  opponentHealthScore.textContent = currentOpponentHP;
+  showScreen("battle");
+  currentOpponent = getRandomOpponent();
+  localStorage.setItem("currentOpponent", JSON.stringify(currentOpponent));
+  opponentAvatar.src = currentOpponent.img;
+  battlePlayerName.textContent = localStorage.getItem("playerName");
+  battleOpponentName.textContent = currentOpponent.name;
+}
+
 startBattleBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
-    resultModal.classList.add("hidden");
-    battleBackBtn.classList.add("hidden");
-    attackBtn.disabled = false;
-    attackZone.forEach((zone) => {
-      zone.checked = false;
-    });
-    defenseZone.forEach((zone) => {
-      zone.checked = false;
-    });
-    battleLog.innerHTML = "";
-    localStorage.setItem("battleLog", "");
-    localStorage.setItem("battleInProgress", "true");
-    currentPlayerHP = 100;
-    currentOpponentHP = 100;
-    localStorage.setItem("battlePlayerHP", currentPlayerHP);
-    localStorage.setItem("battleOpponentHP", currentOpponentHP);
-    playerHP.style.width = currentPlayerHP + "%";
-    opponentHP.style.width = currentOpponentHP + "%";
-    playerHealthScore.textContent = currentPlayerHP;
-    opponentHealthScore.textContent = currentOpponentHP;
-    showScreen("battle");
-    currentOpponent = getRandomOpponent();
-    localStorage.setItem("currentOpponent", JSON.stringify(currentOpponent));
-    opponentAvatar.src = currentOpponent.img;
-    battlePlayerName.textContent = localStorage.getItem("playerName");
-    battleOpponentName.textContent = currentOpponent.name;
+    console.log(localStorage.getItem("battleInProgress"));
+    if (localStorage.getItem("battleInProgress") === "true") {
+      console.log("showing modal");
+      continueBattleModal.classList.remove("hidden");
+    } else {
+      startNewBattle();
+    }
   });
+});
+
+continueBattleNoBtn.addEventListener("click", () => {
+  continueBattleModal.classList.add("hidden");
+  startNewBattle();
 });
 
 settingsSaveBtn.addEventListener("click", () => {
@@ -229,10 +264,10 @@ attackBtn.addEventListener("click", () => {
   const selectedAttackZone = document.querySelector(
     'input[name="attack-zone"]:checked',
   );
-  const defenseZone = document.querySelectorAll(
+  const checkedDefenseZones = document.querySelectorAll(
     'input[name="defense-zone"]:checked',
   );
-  const defenseZones = Array.from(defenseZone);
+  const defenseZones = Array.from(checkedDefenseZones);
   if (!selectedAttackZone || defenseZones.length !== 2) {
     showResultModal("Выберите одну зону атаки и две зоны защиты");
     audioBattle.pause();
@@ -256,20 +291,36 @@ attackBtn.addEventListener("click", () => {
     currentOpponentHP -= damage;
     if (criticalHit) {
       addLogEntry(
-        `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${attackZone.value}</span> и нанёс <span class="log-damage">${damage}</span> урона. <span class="log-critical">Удар был критический!</span>`,
+        `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${selectedAttackZone.value}</span> и нанёс <span class="log-damage">${damage}</span> урона. <span class="log-critical">Удар был критический!</span>`,
       );
     } else {
       addLogEntry(
-        `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${attackZone.value}</span> и нанёс <span class="log-damage">${damage}</span> урона.`,
+        `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${selectedAttackZone.value}</span> и нанёс <span class="log-damage">${damage}</span> урона.`,
       );
     }
   } else {
     addLogEntry(
-      `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${attackZone.value}</span>, но <span class="log-opponent-name">${currentOpponent.name}</span> защитил <span class="log-zone">${attackZone.value}</span>.`,
+      `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${selectedAttackZone.value}</span>, но <span class="log-opponent-name">${currentOpponent.name}</span> защитил <span class="log-zone">${selectedAttackZone.value}</span>.`,
     );
   }
-
-  if (currentOpponentHP < 0) {
+// //////////////////////////////////////////////////////////////////////////////////////////////
+  if (currentOpponentHP < 0 && currentPlayerHP < 0) {
+    currentOpponentHP = 0;
+    currentPlayerHP = 0;
+    attackBtn.disabled = true;
+    opponentHealthScore.textContent = 0;
+    playerHealthScore.textContent = 0;
+    let newDraws = Number(localStorage.getItem("draws"));
+    newDraws += 1;
+    localStorage.setItem("draws", newDraws);
+    draws.textContent = localStorage.getItem("draws");
+    localStorage.setItem("battleInProgress", "false");
+    showResultModal("Ничья!");
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
+    audioDraw.play();
+    battleBackBtn.classList.remove("hidden");
+  } else if (currentOpponentHP < 0) {
     attackBtn.disabled = true;
     currentOpponentHP = 0;
     opponentHealthScore.textContent = 0;
@@ -283,7 +334,39 @@ attackBtn.addEventListener("click", () => {
     audioBattle.currentTime = 0;
     audioWin.play();
     battleBackBtn.classList.remove("hidden");
+  } else if (currentPlayerHP < 0) {
+    currentPlayerHP = 0;
+    attackBtn.disabled = true;
+    playerHealthScore.textContent = 0;
+    let newLosses = Number(localStorage.getItem("losses"));
+    newLosses += 1;
+    localStorage.setItem("losses", newLosses);
+    losses.textContent = localStorage.getItem("losses");
+    localStorage.setItem("battleInProgress", "false");
+    showResultModal("К сожалению, вы проиграли");
+    audioBattle.pause();
+    audioBattle.currentTime = 0;
+    audioGameOver.play();
+    battleBackBtn.classList.remove("hidden");
   }
+
+  // ///////////////////////////////////////////////////////////////////////////////////////////////
+
+  // if (currentOpponentHP < 0) {
+  //   attackBtn.disabled = true;
+  //   currentOpponentHP = 0;
+  //   opponentHealthScore.textContent = 0;
+  //   let newWins = Number(localStorage.getItem("wins"));
+  //   newWins += 1;
+  //   localStorage.setItem("wins", newWins);
+  //   wins.textContent = localStorage.getItem("wins");
+  //   localStorage.setItem("battleInProgress", "false");
+  //   showResultModal("Победа!");
+  //   audioBattle.pause();
+  //   audioBattle.currentTime = 0;
+  //   audioWin.play();
+  //   battleBackBtn.classList.remove("hidden");
+  // }
 
   const opponentCriticalHit = isCriticalHit();
 
@@ -308,21 +391,21 @@ attackBtn.addEventListener("click", () => {
     );
   }
 
-  if (currentPlayerHP < 0) {
-    currentPlayerHP = 0;
-    attackBtn.disabled = true;
-    playerHealthScore.textContent = 0;
-    let newLosses = Number(localStorage.getItem("losses"));
-    newLosses += 1;
-    localStorage.setItem("losses", newLosses);
-    losses.textContent = localStorage.getItem("losses");
-    localStorage.setItem("battleInProgress", "false");
-    showResultModal("К сожалению, вы проиграли");
-    audioBattle.pause();
-    audioBattle.currentTime = 0;
-    audioGameOver.play();
-    battleBackBtn.classList.remove("hidden");
-  }
+  // if (currentPlayerHP < 0) {
+  //   currentPlayerHP = 0;
+  //   attackBtn.disabled = true;
+  //   playerHealthScore.textContent = 0;
+  //   let newLosses = Number(localStorage.getItem("losses"));
+  //   newLosses += 1;
+  //   localStorage.setItem("losses", newLosses);
+  //   losses.textContent = localStorage.getItem("losses");
+  //   localStorage.setItem("battleInProgress", "false");
+  //   showResultModal("К сожалению, вы проиграли");
+  //   audioBattle.pause();
+  //   audioBattle.currentTime = 0;
+  //   audioGameOver.play();
+  //   battleBackBtn.classList.remove("hidden");
+  // }
 
   playerHP.style.width = currentPlayerHP + "%";
   opponentHP.style.width = currentOpponentHP + "%";
@@ -335,7 +418,6 @@ attackBtn.addEventListener("click", () => {
   localStorage.setItem("currentOpponent", JSON.stringify(currentOpponent));
   localStorage.setItem("battleLog", battleLog.innerHTML);
 
-  // ///////////////////////////////////////////////////////////////////
 attackZone.forEach((zone) => {
   zone.checked = false;
 });
@@ -348,7 +430,6 @@ defenseZone.forEach((zone) => {
     audioBattle.currentTime = 0;
   }, 2500);
 
-  // //////////////////////////////////////////////////////////////////
 });
 
 function getOpponentAttackZone() {

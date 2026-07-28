@@ -29,7 +29,7 @@
         <div class="character screen hidden" id="character">
             <h2>Персонаж</h2>
             <hr>
-            <p id="character-stats">Побед - <span id="wins">0</span> / Поражений - <span id="losses">0</span></p>
+            <p id="character-stats">Побед - <span id="wins">0</span> / Поражений - <span id="losses">0</span> / Ничьих - <span id="draws">0</span></p>
             <div id="character-avatar-container">
                 <img src="image/star-wars-8.png" id="character-avatar" alt="character-avatar" width="300" height="300">
                 <h3 id="character-name">Имя персонажа</h3>
@@ -118,6 +118,7 @@
                     <button class="btn attack-btn" id="attack-btn">Attack!</button>
                     <button id="battle-back-btn" class="btn back-to-main-btn hidden">Назад на главную</button>
                 </div>
+
                 <div class="battle__opponent-container">
                     <h3 id="battle-opponent-name">Имя оппонента</h3>
                     <img src="image/avatar3.jpg" id="opponent-avatar" alt="opponent-avatar" width="300" height="300">
@@ -135,6 +136,14 @@
                 <p class="modal-text" id="result-modal-text"></p>
                 <button class="btn" id="result-modal-close-btn">Закрыть</button>
                 <button id="start-battle-modal-btn" class="btn start-battle-btn">Start new Battle</button>
+            </div>
+        </div>
+
+        <div id="continue-battle-modal" class="modal hidden">
+            <div class="modal-content">
+                <p class="modal-text">У вас остался незавершённый бой. Хотите продолжить?</p>
+                <button id="continue-battle-yes-btn" class="btn">Да</button>
+                <button id="continue-battle-no-btn" class="btn">Нет</button>
             </div>
         </div>
     </div>
