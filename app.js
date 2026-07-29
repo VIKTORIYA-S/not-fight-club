@@ -303,7 +303,30 @@ attackBtn.addEventListener("click", () => {
       `<span class="log-player-name">${localStorage.getItem("playerName")}</span> ударил <span class="log-opponent-name">${currentOpponent.name}</span> в <span class="log-zone">${selectedAttackZone.value}</span>, но <span class="log-opponent-name">${currentOpponent.name}</span> защитил <span class="log-zone">${selectedAttackZone.value}</span>.`,
     );
   }
-// //////////////////////////////////////////////////////////////////////////////////////////////
+
+  const opponentCriticalHit = isCriticalHit();
+
+  if (!defenseValues.includes(opponentAttackZone) || opponentCriticalHit) {
+    let damage = getRandomDamage();
+    if (opponentCriticalHit) {
+      damage *= 1.5;
+    }
+    currentPlayerHP -= damage;
+    if (opponentCriticalHit) {
+      addLogEntry(
+        `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span> и нанёс <span class="log-damage">${damage}</span> урона. <span class="log-critical">Удар был критический!</span>`,
+      );
+    } else {
+      addLogEntry(
+        `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span> и нанёс <span class="log-damage">${damage}</span> урона.`,
+      );
+    }
+  } else {
+    addLogEntry(
+      `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span>, но <span class="log-player-name">${localStorage.getItem("playerName")}</span> защитил <span class="log-zone">${opponentAttackZone}</span>.`,
+    );
+  }
+
   if (currentOpponentHP < 0 && currentPlayerHP < 0) {
     currentOpponentHP = 0;
     currentPlayerHP = 0;
@@ -349,63 +372,6 @@ attackBtn.addEventListener("click", () => {
     audioGameOver.play();
     battleBackBtn.classList.remove("hidden");
   }
-
-  // ///////////////////////////////////////////////////////////////////////////////////////////////
-
-  // if (currentOpponentHP < 0) {
-  //   attackBtn.disabled = true;
-  //   currentOpponentHP = 0;
-  //   opponentHealthScore.textContent = 0;
-  //   let newWins = Number(localStorage.getItem("wins"));
-  //   newWins += 1;
-  //   localStorage.setItem("wins", newWins);
-  //   wins.textContent = localStorage.getItem("wins");
-  //   localStorage.setItem("battleInProgress", "false");
-  //   showResultModal("Победа!");
-  //   audioBattle.pause();
-  //   audioBattle.currentTime = 0;
-  //   audioWin.play();
-  //   battleBackBtn.classList.remove("hidden");
-  // }
-
-  const opponentCriticalHit = isCriticalHit();
-
-  if (!defenseValues.includes(opponentAttackZone) || opponentCriticalHit) {
-    let damage = getRandomDamage();
-    if (opponentCriticalHit) {
-      damage *= 1.5;
-    }
-    currentPlayerHP -= damage;
-    if (opponentCriticalHit) {
-      addLogEntry(
-        `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span> и нанёс <span class="log-damage">${damage}</span> урона. <span class="log-critical">Удар был критический!</span>`,
-      );
-    } else {
-      addLogEntry(
-        `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span> и нанёс <span class="log-damage">${damage}</span> урона.`,
-      );
-    }
-  } else {
-    addLogEntry(
-      `<span class="log-opponent-name">${currentOpponent.name}</span> ударил <span class="log-player-name">${localStorage.getItem("playerName")}</span> в <span class="log-zone">${opponentAttackZone}</span>, но <span class="log-player-name">${localStorage.getItem("playerName")}</span> защитил <span class="log-zone">${opponentAttackZone}</span>.`,
-    );
-  }
-
-  // if (currentPlayerHP < 0) {
-  //   currentPlayerHP = 0;
-  //   attackBtn.disabled = true;
-  //   playerHealthScore.textContent = 0;
-  //   let newLosses = Number(localStorage.getItem("losses"));
-  //   newLosses += 1;
-  //   localStorage.setItem("losses", newLosses);
-  //   losses.textContent = localStorage.getItem("losses");
-  //   localStorage.setItem("battleInProgress", "false");
-  //   showResultModal("К сожалению, вы проиграли");
-  //   audioBattle.pause();
-  //   audioBattle.currentTime = 0;
-  //   audioGameOver.play();
-  //   battleBackBtn.classList.remove("hidden");
-  // }
 
   playerHP.style.width = currentPlayerHP + "%";
   opponentHP.style.width = currentOpponentHP + "%";
